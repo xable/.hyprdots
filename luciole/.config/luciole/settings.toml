@@ -1,0 +1,10 @@
+schema_version = 1
+
+[browser]
+always_show_status_bar = true
+grid_icon_size = 48
+show_hidden = true
+show_network = false
+show_preview = false
+show_sidebar = true
+view_mode = "grid"
