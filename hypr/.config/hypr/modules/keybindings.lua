@@ -14,19 +14,46 @@ hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(ipc .. "session lock"))
 hl.bind(mainMod .. " + TAB", hl.dsp.window.cycle_next())
-hl.bind("CTRL + ALT + R", hl.dsp.exec_cmd("reload-desktop"))
-hl.bind("CTRL + ALT + W", hl.dsp.exec_cmd("killall waybar && waybar"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a"))
-hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
+hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(ipc .. 'panel-toggle launcher "/tr $(wl-paste -n)"'))
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
+
+-- Move windows with mainMod + arrow keys
+hl.bind(mainMod .. " +SHIFT + left", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " +SHIFT + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " +SHIFT + up", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " +SHIFT + down", hl.dsp.window.move({ direction = "down" }))
+
+-- Resize windows with mainMod + SHIFT + h/j/k/l (vim-style, relative delta)
+hl.bind(
+	mainMod .. " + SHIFT + h",
+	hl.dsp.window.resize({ x = -30, y = 0, relative = true }),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	mainMod .. " + SHIFT + j",
+	hl.dsp.window.resize({ x = 0, y = 30, relative = true }),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	mainMod .. " + SHIFT + k",
+	hl.dsp.window.resize({ x = 0, y = -30, relative = true }),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	mainMod .. " + SHIFT + l",
+	hl.dsp.window.resize({ x = 30, y = 0, relative = true }),
+	{ locked = true, repeating = true }
+)
 
 -- Switch workspaces with mainMod + [0-9]
 for i = 1, 10 do
@@ -47,12 +74,6 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-
--- Resize windows
-hl.bind(mainMod .. " + SHIFT + Right", hl.dsp.window.resize({ x = 30, y = 0 }), { locked = true, repeating = true })
-hl.bind(mainMod .. " + SHIFT + Left", hl.dsp.window.resize({ x = -30, y = 0 }), { locked = true, repeating = true })
-hl.bind(mainMod .. " + SHIFT + Up", hl.dsp.window.resize({ x = 0, y = -30 }), { locked = true, repeating = true })
-hl.bind(mainMod .. " + SHIFT + Down", hl.dsp.window.resize({ x = 0, y = 30 }), { locked = true, repeating = true })
 
 -- Other
 

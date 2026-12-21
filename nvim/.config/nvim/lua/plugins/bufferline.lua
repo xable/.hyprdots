@@ -1,6 +1,6 @@
 return {
   "akinsho/bufferline.nvim",
-  config = {
+  opts = {
     options = {
       mode = "buffers",
       numbers = "none",
@@ -20,7 +20,6 @@ return {
       },
       always_show_bufferline = true,
       diagnostics = "nvim_lsp",
-      diagnostics_update_in_insert = false,
       separator_style = "thin",
       buffer_close_icon = "",
       modified_icon = "●",

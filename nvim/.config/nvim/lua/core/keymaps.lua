@@ -17,11 +17,11 @@ map("n", "<C-k>", "<C-w>k")
 map("n", "<C-l>", "<C-w>l")
 
 -- hop.nvim
-map("n", "<leader>hw", ":HopWord<CR>", options)
-map("n", "<leader>hl", ":HopLine<CR>", options)
+map("n", "<leader>hw", ":HopWord<CR>")
+map("n", "<leader>hl", ":HopLine<CR>")
 
 -- Panes resizing
-map("n", "+", ":vertical resize +5<CR>", options)
-map("n", "_", ":vertical resize -5<CR>", options)
-map("n", "=", ":resize +5<CR>", options)
-map("n", "-", ":resize -5<CR>", options)
+map("n", "+", ":vertical resize +5<CR>")
+map("n", "_", ":vertical resize -5<CR>")
+map("n", "=", ":resize +5<CR>")
+map("n", "-", ":resize -5<CR>")

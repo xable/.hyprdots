@@ -16,6 +16,16 @@ return {
 			},
 		})
 
+		vim.diagnostic.config({
+			jump = {
+				on_jump = function(_, bufnr)
+					vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+				end,
+			},
+		})
+
+		local diag_jump = require("core.utils").diag_jump
+
 		local function on_attach(client, bufnr)
 			local bufopts = { buffer = bufnr }
 			local map = function(mode, lhs, rhs, opts)
@@ -31,16 +41,15 @@ return {
 			map({ "n", "x" }, "<leader>lf", vim.lsp.buf.format, bufopts)
 			map("n", "<leader>ca", vim.lsp.buf.code_action, bufopts)
 			map("n", "gl", vim.diagnostic.open_float, bufopts)
-			map("n", "[d", vim.diagnostic.goto_prev, bufopts)
-			map("n", "]d", vim.diagnostic.goto_next, bufopts)
+			map("n", "[d", diag_jump(-1), bufopts)
+			map("n", "]d", diag_jump(1), bufopts)
 
 			vim.wo.foldmethod = "expr"
-			vim.wo.foldexpr = "nvim_treesitter#foldexpr()"
+			vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 			vim.wo.foldlevel = 99
 		end
 
-		local capabilities = vim.lsp.protocol.make_client_capabilities()
-		capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
+		local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 		local mason_lspconfig = require("mason-lspconfig")
 
@@ -63,18 +72,13 @@ return {
 			ensure_installed = vim.tbl_keys(servers),
 		})
 
+		vim.lsp.config("*", {
+			capabilities = capabilities,
+			on_attach = on_attach,
+		})
+
 		for server, opts in pairs(servers) do
-			local ok, lspconfig_cfg = pcall(require, "lspconfig.configs." .. server)
-			local defaults = ok and lspconfig_cfg.default_config or {}
-			vim.lsp.config(
-				server,
-				vim.tbl_deep_extend("force", {
-					cmd = defaults.cmd,
-					filetypes = defaults.filetypes,
-					capabilities = capabilities,
-					on_attach = on_attach,
-				}, opts)
-			)
+			vim.lsp.config(server, opts)
 			vim.lsp.enable(server)
 		end
 
@@ -93,7 +97,6 @@ return {
 				"jsonls",
 				"lemminx",
 				"yamlls",
-				"hyprls",
 
 				"stylua",
 				"black",

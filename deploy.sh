@@ -16,19 +16,18 @@ if [ "$DRY_RUN" -eq 1 ]; then
   echo -e "${YELLOW}Dry-run mode: commands are only printed, nothing is executed.${NC}"
 fi
 
-# Run a command and highlight its result: green on success, red on error
+# Run a command quietly; show its output only on failure
 run_cmd() {
   if [ "$DRY_RUN" -eq 1 ]; then
     echo -e "${YELLOW}[dry-run] $*${NC}"
     return 0
   fi
-  echo -e "${YELLOW}==> $*${NC}"
-  "$@"
-  local status=$?
-  if [ $status -eq 0 ]; then
-    echo -e "${GREEN}✔ Success: $*${NC}"
-  else
-    echo -e "${RED}✘ Error (exit code $status): $*${NC}"
+  local output status
+  output=$("$@" 2>&1)
+  status=$?
+  if [ $status -ne 0 ]; then
+    [ -n "$output" ] && echo "$output"
+    echo -e "${RED}✘ $* (exit code $status)${NC}"
   fi
   return $status
 }
@@ -43,29 +42,36 @@ skip_folders=("bin" "dunst" "etc" "ncmpcpp" "oomox" "waybar" "wofi" "wpaperd" "z
 current_dir=$(pwd)
 
 # Check if all skipped folders exist in the current directory
+missing=()
 for folder in "${skip_folders[@]}"; do
   if [ ! -d "$current_dir/$folder" ]; then
-    echo -e "${RED}✘ Folder '$folder' not found in current directory '$current_dir'.${NC}"
-    exit 1
-  else
-    echo -e "${GREEN}✔ Folder '$folder' found.${NC}"
+    missing+=("$folder")
   fi
 done
+if [ ${#missing[@]} -gt 0 ]; then
+  echo -e "${RED}✘ Missing folders: ${missing[*]}${NC}"
+  exit 1
+fi
 
 # Create symbolic links for all directories except skipped ones
-failures=0
+failures=()
+deployed=()
 for item in "$current_dir"/*/; do
   if [ -d "$item" ] && [[ ! " ${skip_folders[*]} " =~ " $(basename "$item") " ]]; then
     target=$(basename "$item")
-    run_cmd stow -R "$target" || failures=$((failures + 1))
+    if run_cmd stow -R "$target"; then
+      [ "$DRY_RUN" -eq 0 ] && deployed+=("$target")
+    else
+      failures+=("$target")
+    fi
   fi
 done
 
 if [ "$DRY_RUN" -eq 1 ]; then
   echo -e "${YELLOW}[dry-run] No changes were made. Remove --dry-run to apply.${NC}"
-elif [ $failures -eq 0 ]; then
-  echo -e "${GREEN}✔ Stow commands successfully executed for all folders except '${skip_folders[*]}'${NC}"
+elif [ ${#failures[@]} -eq 0 ]; then
+  echo -e "${GREEN}✔ Stowed: ${deployed[*]}${NC}"
 else
-  echo -e "${RED}✘ $failures stow command(s) failed.${NC}"
+  echo -e "${RED}✘ Failed: ${failures[*]}${NC}"
   exit 1
 fi

@@ -6,6 +6,7 @@ return {
       require("which-key").setup({})
 
       local wk = require("which-key")
+      local diag_jump = require("core.utils").diag_jump
 
       -- Hop
       wk.add({
@@ -27,8 +28,8 @@ return {
         { "<leader>ld", "<cmd>Trouble diagnostics toggle<CR>", desc = "Diagnostics (Trouble)" },
         { "<leader>lD", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", desc = "Buffer diagnostics" },
         { "<leader>ls", "<cmd>Trouble symbols toggle<CR>", desc = "Symbols" },
-        { "[d", vim.diagnostic.goto_prev, desc = "Prev diagnostic" },
-        { "]d", vim.diagnostic.goto_next, desc = "Next diagnostic" },
+        { "[d", diag_jump(-1), desc = "Prev diagnostic" },
+        { "]d", diag_jump(1), desc = "Next diagnostic" },
       })
 
       -- Mason
