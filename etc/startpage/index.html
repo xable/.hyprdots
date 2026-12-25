@@ -4,55 +4,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Personal start page with a web search and a directory of useful links.">
   <title>startpage</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <main class="container">
-    <form class="search-form" action="https://www.startpage.com/sp/search" method="GET" target="_blank">
-      <input type="text" name="query" class="search-input" placeholder="">
+    <form class="search-form" role="search" aria-label="Web search" action="https://www.startpage.com/sp/search"
+      method="get" target="_blank" rel="noopener">
+      <label class="visually-hidden" for="search-input">Search the web</label>
+      <input id="search-input" type="search" name="query" class="search-input" placeholder="" autocomplete="off"
+        autocapitalize="off" spellcheck="false" enterkeyhint="search">
     </form>
-    <nav class="categories">
+
+    <nav class="categories" aria-label="Categories">
       <!-- Linux -->
-      <div class="category">
-        <span class="icon"> </span>
+      <section class="category" aria-labelledby="category-linux">
+        <span class="icon" aria-hidden="true"> </span>
+        <h2 class="visually-hidden" id="category-linux">Linux</h2>
         <div class="links">
           <a href="https://www.linux.org.ru/">lor</a>
           <a href="https://www.opennet.ru/">opennet</a>
           <a href="https://pingvinus.ru/">pingvinus</a>
           <a href="https://habr.com/ru/">habr</a>
-          <a href="http://dotshare.it/">dotshare</a>
           <a href="https://www.ostechnix.com/">ostechnix</a>
           <a href="https://nixers.net/">nixers</a>
           <a href="https://www.ghacks.net/">ghacks</a>
         </div>
-      </div>
+      </section>
 
       <!-- Arch -->
-      <div class="category">
-        <span class="icon"> </span>
+      <section class="category" aria-labelledby="category-arch">
+        <span class="icon" aria-hidden="true"> </span>
+        <h2 class="visually-hidden" id="category-arch">Arch</h2>
         <div class="links">
           <a href="https://www.archlinux.org/">main</a>
           <a href="https://wiki.archlinux.org/">wiki</a>
           <a href="https://aur.archlinux.org/">aur</a>
           <a href="https://bbs.archlinux.org/">forum</a>
         </div>
-      </div>
+      </section>
 
       <!-- Neovim -->
-      <div class="category">
-        <span class="icon"> </span>
+      <section class="category" aria-labelledby="category-neovim">
+        <span class="icon" aria-hidden="true"> </span>
+        <h2 class="visually-hidden" id="category-neovim">Neovim</h2>
         <div class="links">
           <a href="https://neovimcraft.com/">neovimcraft</a>
           <a href="https://github.com/rockerBOO/awesome-neovim">awesome-neovim</a>
           <a href="https://www.reddit.com/r/neovim/">r/neovim</a>
         </div>
-      </div>
+      </section>
 
       <!-- Reddit -->
-      <div class="category">
-        <span class="icon"> </span>
+      <section class="category" aria-labelledby="category-reddit">
+        <span class="icon" aria-hidden="true"> </span>
+        <h2 class="visually-hidden" id="category-reddit">Reddit</h2>
         <div class="links">
           <a href="https://www.reddit.com/r/unixporn/">unixporn</a>
           <a href="https://www.reddit.com/r/archlinux/">archlinux</a>
@@ -61,54 +71,59 @@
           <a href="https://www.reddit.com/r/firefox/">firefox</a>
           <a href="https://www.reddit.com/r/gifs/">gifs</a>
         </div>
-      </div>
+      </section>
 
       <!-- Media -->
-      <div class="category">
-        <span class="icon">󰑈 </span>
+      <section class="category" aria-labelledby="category-media">
+        <span class="icon" aria-hidden="true">󰑈 </span>
+        <h2 class="visually-hidden" id="category-media">Media</h2>
         <div class="links">
           <a href="https://www.youtube.com/">youtube</a>
           <a href="https://coub.com/">coub</a>
         </div>
-      </div>
+      </section>
 
       <!-- Torrents -->
-      <div class="category">
-        <span class="icon">󱑢 </span>
+      <section class="category" aria-labelledby="category-torrents">
+        <span class="icon" aria-hidden="true">󱑢 </span>
+        <h2 class="visually-hidden" id="category-torrents">Torrents</h2>
         <div class="links">
           <a href="https://rutracker.org/">rutracker</a>
           <a href="https://rutor.info/top">rutor</a>
         </div>
-      </div>
+      </section>
 
       <!-- Git -->
-      <div class="category">
-        <span class="icon"> </span>
+      <section class="category" aria-labelledby="category-git">
+        <span class="icon" aria-hidden="true"> </span>
+        <h2 class="visually-hidden" id="category-git">Git</h2>
         <div class="links">
           <a href="https://github.com/">github</a>
           <a href="https://gitlab.com/">gitlab</a>
         </div>
-      </div>
+      </section>
 
       <!-- AI -->
-      <div class="category">
-        <span class="icon">󰭻 </span>
+      <section class="category" aria-labelledby="category-ai">
+        <span class="icon" aria-hidden="true">󰭻 </span>
+        <h2 class="visually-hidden" id="category-ai">AI</h2>
         <div class="links">
           <a href="https://chatgpt.com/">chatgpt</a>
           <a href="https://chat.deepseek.com/">deepseek</a>
           <a href="https://ollama.com/">ollama</a>
         </div>
-      </div>
+      </section>
 
       <!-- Wallpapers -->
-      <div class="category">
-        <span class="icon"> </span>
+      <section class="category" aria-labelledby="category-wallpapers">
+        <span class="icon" aria-hidden="true"> </span>
+        <h2 class="visually-hidden" id="category-wallpapers">Wallpapers</h2>
         <div class="links">
           <a href="https://nik.bot.nu/">nik.bot.nu</a>
-          <a href="https://wallhaven.cc/">wallheaven</a>
+          <a href="https://wallhaven.cc/">wallhaven</a>
           <a href="https://unsplash.com/">unsplash</a>
         </div>
-      </div>
+      </section>
     </nav>
   </main>
 </body>
